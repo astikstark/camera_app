@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CamCraft</string>
+    <string name="tagline">Pro CameraX Studio &amp; Photo Lab</string>
+    <string name="open_camera">Open Camera</string>
+    <string name="saved_photos">Saved Photos</string>
+</resources>
