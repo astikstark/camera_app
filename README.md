@@ -1,57 +1,56 @@
-# CamCraft — Full-Featured CameraX & Photo Studio Application
+# CamCraft
 
-**CamCraft** (`com.androidclub.camcraft`) is an Android camera and photo-editing application built with **Kotlin**, **CameraX**, **Jetpack Compose (Material 3)**, and the **MVVM + Repository** architecture. It implements every core requirement, storage/permission rule, EXIF & image editing capability, and optional add-on feature from the Android Club project specification.
+**CamCraft** (`com.androidclub.camcraft`) is an Android camera and photo editor app built with Kotlin, CameraX, Jetpack Compose (Material 3), and an MVVM + Repository structure.
 
-## Features Implemented
+## Features
 
-### 1. Core Features
-- **Landing Page (`LandingScreen.kt`)**:
-  - **1. Open Camera**: Launches the live CameraX viewfinder with active resolution and image format badges.
-  - **2. Saved Photos**: Opens the in-app gallery displaying all previously captured and edited images across storage locations.
-  - Quick top-bar controls for toggling **Light / Dark / System Theme** and opening the **Camera & Storage Settings** sheet.
-- **Camera Capture Flow (`CameraScreen.kt`)**:
-  - **Runtime Permissions**: Requests `CAMERA`, scoped media read access, and optional `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` with a clean permission rationale screen.
-  - **Live CameraX PreviewView**: Full-bleed viewfinder supporting **tap-to-focus** (`FocusMeteringAction`).
-  - **Toggle Front / Back Camera**: Instant lens switching (`LENS_FACING_BACK` / `LENS_FACING_FRONT`).
-  - **Flash Mode Toggle**: Cycles between **Auto**, **On**, and **Off** (`ImageCapture.FLASH_MODE_*`).
-  - **Thumbnail of Last Captured Image**: Live bottom-left preview thumbnail that jumps directly to the photo detail & editor view.
-  - **Settings Modal (`SettingsSheet.kt`)**: Configure **Save Location**, **Image Format** (`JPEG`, `PNG`, `WebP`), and **Target Resolution** (`720p HD`, `1080p Full HD`, `4K UHD`).
-- **Save Location Options (`PhotoRepository.kt`)**:
-  - **Default Public Path (`MediaStore > Pictures > CamCraft`)**: Uses scoped `MediaStore` with `RELATIVE_PATH = "Pictures/CamCraft"` and `IS_PENDING` without requiring broad storage permissions.
-  - **Custom Folder via SAF (`DocumentFile`)**: Uses `ActivityResultContracts.OpenDocumentTree` and `takePersistableUriPermission` so users can save directly into any custom folder on the device.
-  - **Private Internal App Folder (`filesDir/CamCraft`)**: Stores photos privately inside the application sandbox (hidden from the public gallery) while still allowing secure sharing via `FileProvider`.
+### Home & Navigation (`LandingScreen.kt`)
+- **Open Camera**: Opens the CameraX viewfinder with the active resolution and format displayed.
+- **Saved Photos**: Opens the gallery showing images saved across all configured storage locations.
+- Top-bar controls for switching **Light / Dark / System** theme and opening **Settings**.
 
-### 2. Extra Functional Requirements
-- **Storage & Permissions**: Zero reliance on deprecated broad storage permissions on Android 10+; seamless `MediaStore` + `Storage Access Framework (SAF)` integration.
-- **Image Editing & Sharing (`PhotoDetailAndEditScreen.kt`)**:
-  - **Crop**: Aspect ratio presets (**Free**, **1:1 Square**, **3:4**, **4:3**, **16:9**) plus an interactive crop inset slider and live on-canvas frame preview.
-  - **Rotate & Mirror**: `-90°`, `+90°`, and horizontal flip transformations via Android `Matrix` & `Bitmap` processing.
-  - **EXIF Metadata Inspector**: Reads and writes `ExifInterface` attributes including **Original Timestamp** (`TAG_DATETIME_ORIGINAL`), **GPS Geotag Coordinates** (`latLong`), **Resolution**, **Camera Lens/Model**, and **Storage Path**.
-  - **Share**: Launches the native Android share sheet (`Intent.ACTION_SEND`) with `FLAG_GRANT_READ_URI_PERMISSION`.
+### Camera Viewfinder (`CameraScreen.kt`)
+- **Permissions**: Requests `CAMERA`, scoped media read access, and optional `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` with a rationale prompt.
+- **CameraX Preview**: Full-screen `PreviewView` with tap-to-focus (`FocusMeteringAction`).
+- **Front / Back Toggle**: Switches between `LENS_FACING_BACK` and `LENS_FACING_FRONT`.
+- **Flash Mode**: Cycles through Auto, On, and Off (`ImageCapture.FLASH_MODE_*`).
+- **Last Photo Thumbnail**: Bottom-left preview thumbnail linking to the detail and edit screen.
+- **Settings Sheet (`SettingsSheet.kt`)**: Sets save location, image format (`JPEG`, `PNG`, `WebP`), and target resolution (`720p HD`, `1080p Full HD`, `4K UHD`).
+- **Self-Timer**: Off, 3s, 5s, or 10s countdown overlay before capture.
+- **Framing Grid**: Toggleable 3x3 rule-of-thirds overlay on `PreviewView`.
+- **Burst Mode**: 4-shot continuous capture with progress indicator.
+- **GPS Geotagging**: Writes latitude and longitude into photo EXIF headers via `LocationRepository`.
 
-### 3. Optional Add-On Features (All Included)
-- **Self-Timer**: Configurable **Off**, **3s**, **5s**, or **10s** countdown delay with an animated center-screen timer overlay before shutter capture.
-- **Light / Dark Theme Toggle**: Persisted theme mode (**System**, **Light**, **Dark**) powered by Material 3 color schemes and DataStore.
-- **Grid Overlay for Framing**: Toggleable **3×3 Rule-of-Thirds** framing grid rendered over the `PreviewView`.
-- **Burst Mode / Continuous Capture**: Rapid multi-shot burst mode (**4x continuous capture**) with live progress indicator.
-- **GPS-Based Geotagging**: Embeds live GPS latitude and longitude coordinates into saved photo EXIF headers via `LocationRepository`.
+### Storage (`PhotoRepository.kt`)
+- **Public Gallery (`MediaStore > Pictures > CamCraft`)**: Writes via scoped `MediaStore` (`RELATIVE_PATH = "Pictures/CamCraft"` and `IS_PENDING`) without legacy broad storage permissions on Android 10+.
+- **Custom Folder via SAF (`DocumentFile`)**: Uses `ActivityResultContracts.OpenDocumentTree` and `takePersistableUriPermission` to save into a user-chosen folder.
+- **Private App Folder (`filesDir/CamCraft`)**: Keeps photos inside app storage (hidden from the system gallery) and shares via `FileProvider`.
 
-## Tech Stack & Architecture
+### Image Editing & EXIF (`PhotoDetailAndEditScreen.kt`)
+- **Crop**: Presets (**Free**, **1:1**, **3:4**, **4:3**, **16:9**) with an inset slider and frame preview.
+- **Rotate & Mirror**: `-90°`, `+90°`, and horizontal flip using Android `Matrix` and `Bitmap`.
+- **EXIF Metadata**: Reads and writes `ExifInterface` fields including timestamp (`TAG_DATETIME_ORIGINAL`), GPS coordinates (`latLong`), resolution, camera model, and file path.
+- **Share**: Opens the Android share sheet (`Intent.ACTION_SEND`) with `FLAG_GRANT_READ_URI_PERMISSION`.
 
-| Layer | Technology Used |
+### Theme Persistence
+- Stores System, Light, or Dark theme choice in DataStore and applies Material 3 color schemes.
+
+## Tech Stack
+
+| Layer | Libraries / APIs |
 | :--- | :--- |
 | **Language** | Kotlin 2.0 (`jvmTarget = 17`) |
-| **Camera Engine** | AndroidX CameraX (`camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-view`) |
-| **UI Toolkit** | Jetpack Compose + Material 3 + Navigation Compose + Coil (`AsyncImage`) |
-| **State Management** | MVVM with `CamCraftViewModel` + Kotlin Coroutines & `StateFlow` |
-| **Repositories** | `PhotoRepository`, `SettingsRepository` (Jetpack DataStore), `LocationRepository` |
-| **Storage APIs** | `MediaStore` (`Pictures/CamCraft`), `DocumentFile` (SAF), Internal `filesDir` + `FileProvider` |
-| **Image Editing & EXIF** | Android `Bitmap` / `Matrix` transformation + `androidx.exifinterface:exifinterface` |
+| **Camera** | AndroidX CameraX (`camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-view`) |
+| **UI** | Jetpack Compose, Material 3, Navigation Compose, Coil (`AsyncImage`) |
+| **State** | `CamCraftViewModel` with Kotlin Coroutines and `StateFlow` |
+| **Data** | `PhotoRepository`, `SettingsRepository` (DataStore), `LocationRepository` |
+| **Storage** | `MediaStore` (`Pictures/CamCraft`), `DocumentFile` (SAF), `filesDir` + `FileProvider` |
+| **Editing & EXIF** | Android `Bitmap` / `Matrix` and `androidx.exifinterface:exifinterface` |
 
-## Project Folder Structure
+## Project Structure
 
 ```text
-CamCraft/
+camera_app/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradle.properties
@@ -102,11 +101,8 @@ CamCraft/
             └── AppSettingsTest.kt
 ```
 
-## Getting Started in Android Studio
+## Running in Android Studio
 
-1. **Extract the Project Archive**:
-   Unzip `CamCraft-Android-Project.zip` to a local folder.
-2. **Open in Android Studio**:
-   Launch **Android Studio Ladybug (2024.2.1)** or newer, select **Open**, and choose the `CamCraft` root directory.
-3. **Sync Gradle & Run**:
-   Allow Android Studio to download the Gradle distribution and sync dependencies from `gradle/libs.versions.toml`, then select a physical Android device or emulator (API 26+) and click **Run (`Shift + F10`)**.
+1. Clone this repository (or extract the project folder locally).
+2. Open **Android Studio Ladybug (2024.2.1)** or newer, click **Open**, and select the project root directory.
+3. Let Gradle sync from `gradle/libs.versions.toml`, pick a device or emulator (API 26+), and run (`Shift + F10`).

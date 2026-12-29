@@ -80,14 +80,8 @@ import com.androidclub.camcraft.ui.viewmodel.CameraUiState
 import java.util.concurrent.TimeUnit
 
 /**
- * Core Feature #2: Camera Capture Flow using CameraX PreviewView
- * - Requests runtime permissions (Camera, Storage, optional GPS)
- * - Toggle Front/Back Camera
- * - Flash Mode (Auto / On / Off)
- * - Capture Button (Single & Burst Mode)
- * - Thumbnail of Last Image
- * - Settings (Save Location, Image Format, Resolution)
- * - Optional Add-Ons: Self-Timer (3s, 5s, 10s), Rule-of-Thirds Grid Overlay, Burst Mode
+ * Camera capture screen backed by CameraX PreviewView (permissions, front/back switch,
+ * flash, single/burst capture, self-timer, grid overlay, and settings modal).
  */
 @Composable
 fun CameraScreen(

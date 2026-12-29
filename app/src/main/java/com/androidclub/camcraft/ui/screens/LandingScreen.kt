@@ -52,10 +52,7 @@ import com.androidclub.camcraft.data.model.PhotoItem
 import com.androidclub.camcraft.data.model.ThemeMode
 
 /**
- * Core Feature #1: Landing Page with two main options:
- * 1. Open Camera
- * 2. Saved Photos (Gallery view of previously captured images)
- * Plus quick access to Light/Dark Theme toggle and Storage/Camera Settings.
+ * Landing screen with entry points to the camera, saved photos gallery, theme toggle, and settings.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
