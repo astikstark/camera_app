@@ -65,11 +65,7 @@ import com.androidclub.camcraft.data.model.ExifMetadata
 import com.androidclub.camcraft.data.model.PhotoItem
 
 /**
- * Extra Functional Requirement: Image Editing & Sharing + EXIF Data Display
- * - Crop (Aspect Ratio presets + custom inset controls)
- * - Rotate (-90°, +90°, Flip Horizontal)
- * - Share captured/edited images via Android Share Sheet
- * - Display EXIF metadata (timestamp, GPS geotag, resolution, storage path, camera model)
+ * Photo detail, EXIF viewer, crop/rotate editor, and system share action.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable

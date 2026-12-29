@@ -43,7 +43,7 @@ class LocationRepository(private val context: Context) {
             LocationManager.PASSIVE_PROVIDER
         )
 
-        // Check recent last-known location first for zero-latency shutter response
+        // Check recent last-known location first so shutter capture does not block
         for (provider in providers) {
             if ( runCatching { locationManager.isProviderEnabled(provider) }.getOrDefault(false)) {
                 val lastKnown = runCatching { locationManager.getLastKnownLocation(provider) }.getOrNull()
